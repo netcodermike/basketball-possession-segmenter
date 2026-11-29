@@ -1,0 +1,75 @@
+{
+  "command": [
+    "dotnet",
+    "bin/Debug/net8.0/App.dll"
+  ],
+  "expected": {
+    "possessions": 6,
+    "score": [
+      {
+        "team": "Reef",
+        "points": 6
+      },
+      {
+        "team": "Dunes",
+        "points": 3
+      }
+    ],
+    "segments": [
+      {
+        "period": 1,
+        "team": "Reef",
+        "start_clock_seconds": 60,
+        "end_clock_seconds": 48,
+        "elapsed_seconds": 12,
+        "points": 2,
+        "end_reason": "score"
+      },
+      {
+        "period": 1,
+        "team": "Dunes",
+        "start_clock_seconds": 48,
+        "end_clock_seconds": 32,
+        "elapsed_seconds": 16,
+        "points": 0,
+        "end_reason": "turnover"
+      },
+      {
+        "period": 1,
+        "team": "Reef",
+        "start_clock_seconds": 32,
+        "end_clock_seconds": 14,
+        "elapsed_seconds": 18,
+        "points": 2,
+        "end_reason": "score"
+      },
+      {
+        "period": 1,
+        "team": "Dunes",
+        "start_clock_seconds": 14,
+        "end_clock_seconds": 0,
+        "elapsed_seconds": 14,
+        "points": 0,
+        "end_reason": "period_end"
+      },
+      {
+        "period": 2,
+        "team": "Dunes",
+        "start_clock_seconds": 60,
+        "end_clock_seconds": 39,
+        "elapsed_seconds": 21,
+        "points": 3,
+        "end_reason": "score"
+      },
+      {
+        "period": 2,
+        "team": "Reef",
+        "start_clock_seconds": 39,
+        "end_clock_seconds": 0,
+        "elapsed_seconds": 39,
+        "points": 2,
+        "end_reason": "score"
+      }
+    ]
+  }
+}

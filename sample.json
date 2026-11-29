@@ -1,0 +1,56 @@
+{
+  "teams": [
+    "Reef",
+    "Dunes"
+  ],
+  "periods": [
+    {
+      "duration_seconds": 60,
+      "starting_team": "Reef",
+      "events": [
+        {
+          "type": "score",
+          "team": "Reef",
+          "clock_seconds": 48,
+          "points": 2
+        },
+        {
+          "type": "turnover",
+          "team": "Dunes",
+          "clock_seconds": 32
+        },
+        {
+          "type": "score",
+          "team": "Reef",
+          "clock_seconds": 14,
+          "points": 1,
+          "retain_possession": true
+        },
+        {
+          "type": "score",
+          "team": "Reef",
+          "clock_seconds": 14,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "duration_seconds": 60,
+      "starting_team": "Dunes",
+      "events": [
+        {
+          "type": "score",
+          "team": "Dunes",
+          "clock_seconds": 39,
+          "points": 3
+        },
+        {
+          "type": "score",
+          "team": "Reef",
+          "clock_seconds": 0,
+          "points": 2
+        }
+      ]
+    }
+  ]
+}
