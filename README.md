@@ -20,3 +20,9 @@ List exactly two team labels. Each period supplies its length, starting team, an
 ## Verify
 
 Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
+
+## Report field `longest_possession_seconds`
+
+Longest possession in seconds across all periods, including possessions ending at the buzzer.
+
+Every JSON object must have unique field names, including nested records.

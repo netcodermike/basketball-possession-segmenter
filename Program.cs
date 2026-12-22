@@ -4,6 +4,7 @@ try
 {
     if (args.Length != 1) throw new ArgumentException("Pass one JSON input file");
     using var data = JsonDocument.Parse(File.ReadAllText(args[0]));
+    CheckFields(data.RootElement);
     Console.WriteLine(JsonSerializer.Serialize(Analyze(data.RootElement)));
     return 0;
 }
@@ -15,6 +16,23 @@ catch (Exception error) when (error is IOException or JsonException or FormatExc
     return 2;
 }
 
+static void CheckFields(JsonElement node)
+{
+    if (node.ValueKind == JsonValueKind.Array)
+    {
+        foreach (var item in node.EnumerateArray()) CheckFields(item);
+    }
+    else if (node.ValueKind == JsonValueKind.Object)
+    {
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var field in node.EnumerateObject())
+        {
+            if (!keys.Add(field.Name)) throw new ArgumentException($"Duplicate field: {field.Name}");
+            CheckFields(field.Value);
+        }
+    }
+}
+
 static object Analyze(JsonElement data)
 {
     var teams = data.GetProperty("teams").EnumerateArray().Select(value =>
@@ -22,6 +40,7 @@ static object Analyze(JsonElement data)
     if (teams.Length != 2 || teams.Any(string.IsNullOrWhiteSpace) || teams[0] == teams[1])
         throw new ArgumentException("Supply two distinct, nonempty team names.");
     var totals = new long[2];
+    int longest = 0;
     var segments = new List<object>();
     int period = 0;
     foreach (var row in data.GetProperty("periods").EnumerateArray())
@@ -63,6 +82,7 @@ static object Analyze(JsonElement data)
 
         void Finish(int endClock, string reason)
         {
+            longest = Math.Max(longest, startClock - endClock);
             segments.Add(new { period, team = teams[team], start_clock_seconds = startClock,
                 end_clock_seconds = endClock, elapsed_seconds = startClock - endClock,
                 points, end_reason = reason });
@@ -71,7 +91,7 @@ static object Analyze(JsonElement data)
         }
     }
     if (period == 0) throw new ArgumentException("Supply at least one period.");
-    return new { possessions = segments.Count,
+    return new { longest_possession_seconds = longest, possessions = segments.Count,
         score = teams.Select((team, index) => new { team, points = totals[index] }).ToArray(), segments };
 }
 
